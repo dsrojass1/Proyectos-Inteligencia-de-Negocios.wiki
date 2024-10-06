@@ -13,7 +13,84 @@
 
 #### Sección 1 (20%) Proceso de automatización del proceso de preparación de datos, construcción del modelo, persistencia del modelo y acceso por medio de API:
 
-- [Aplicación]
+Utilizando el pipeline del [modelo](https://github.com/dsrojass1/Proyectos-Inteligencia-de-Negocios/blob/main/Proyecto%201/Etapa%201/pipeline_logistic_reg.pkl) desarrollado en la Etapa 1, se implementó un servicio API REST basado en el framework FastAPI. FastAPI fue seleccionado debido a su velocidad, simplicidad y capacidad para crear APIs de alto rendimiento. Además, facilita la validación de datos mediante Pydantic, la creación de documentación automática para los endpoints, y su compatibilidad con la mayoría de los entornos de despliegue y herramientas modernas de desarrollo.
+
+La estructura de la aplicación incluye los siguientes archivos clave: 
+- **`main.py`**: contiene la lógica principal de la API, con los endpoints `/predict` y `/retrain`.
+- **`pipeline_logistic_reg.pkl`**: el modelo entrenado en la Etapa 1, guardado como un archivo pickle para su uso en predicciones.
+- **`generate_json_test.py`**: script que convierte el archivo de datos `ODScat_345.xlsx` en un archivo JSON para probar el endpoint `/retrain`.
+- **`requirements.txt`**: lista de dependencias necesarias para ejecutar la aplicación (incluyendo FastAPI, scikit-learn, dill, entre otras).
+- **`ODScat_345.xlsx`**: archivo de datos utilizado para reentrenar el modelo mediante el endpoint `/retrain`.
+- **`test.txt`**: archivo JSON generado para realizar pruebas con el endpoint de reentrenamiento.
+
+### Cómo probar la aplicación:
+
+1. **Crear un entorno virtual en Python**:
+   Para aislar las dependencias de la aplicación, es recomendable crear un entorno virtual en la consola. Para ello, sigue estos pasos:
+   
+   - Navega a la carpeta del proyecto (`Proyecto 1/Etapa 2/app`).
+   - Crea un entorno virtual usando el siguiente comando:
+     ```bash
+     python -m venv .venv
+     ```
+   - Activa el entorno virtual:
+     - En Windows:
+       ```bash
+       .venv\Scripts\activate
+       ```
+     - En macOS/Linux:
+       ```bash
+       source .venv/bin/activate
+       ```
+
+2. **Instalar las dependencias**:
+   Con el entorno virtual activado, instala las dependencias necesarias ejecutando:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. **Ejecutar el servidor de FastAPI**:
+   Una vez instaladas las dependencias, puedes iniciar el servidor de FastAPI con el siguiente comando:
+   ```bash
+   uvicorn main:app --reload
+   ```
+   Esto lanzará la aplicación en modo de desarrollo y permitirá el acceso a la API.
+
+4. **Acceder a la documentación de la API**:
+   Una vez que el servidor esté en funcionamiento, puedes acceder a la documentación automática que genera FastAPI en la siguiente URL:
+   ```
+   http://127.0.0.1:8000/docs
+   ```
+   Aquí verás la documentación de los endpoints disponibles (`/predict` y `/retrain`), con la opción de probarlos directamente desde el navegador.
+
+5. **Probar el endpoint `/predict`**:
+   - En la documentación de la API, selecciona el endpoint `/predict`.
+   - Realiza una petición POST con un cuerpo de datos en el siguiente formato:
+     ```json
+     {
+       "Textos_espanol": [
+         "Los hospitales están llenos y los médicos no tienen buenas condiciones de trabajo",
+         "Las universidades no tienen fondos y los estudiantes desertan antes de terminar su pregrado",
+         "Las niñas no tienen las mismas libertades y derechos que los niños durante el colegio"
+       ]
+     }
+     ```
+   - Al enviar la solicitud, recibirás las predicciones del modelo en formato JSON, con las categorías SDG correspondientes a cada texto.
+
+6. **Probar el endpoint `/retrain`**:
+   - Para probar el endpoint `/retrain`, primero necesitas generar un archivo JSON de prueba usando el script `generate_json_test.py`. Esto se hace ejecutando:
+     ```bash
+     python generate_json_test.py
+     ```
+     Este comando generará un archivo `test.txt` con el formato adecuado para el reentrenamiento.
+   - Luego, desde la documentación de la API, selecciona el endpoint `/retrain` y sube el contenido del archivo `test.txt` en el cuerpo de la solicitud:
+     ```json
+     {
+       "Textos_espanol": ["texto1", "texto2", ...],
+       "sdg": [1, 2, ...]
+     }
+     ```
+   - Al realizar la petición, el modelo se reentrenará con los nuevos datos, y recibirás las métricas de evaluación (precisión, recall, y F1-score) en la respuesta.
 
 #### Sección 2. (40%) Desarrollo de la aplicación y justificación:
 
