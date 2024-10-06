@@ -106,6 +106,13 @@ Los beneficios esperados incluyen una mayor eficiencia en el procesamiento de da
 
 #### Sección 4. (10%) Trabajo en equipo:
 
+| Integrante | Puntos | Rol                                    | Tareas                                                                                          | Horas estimadas | Retos enfrentados                                                       | Formas de resolverlos                                                                                 |
+|------------|--------|----------------------------------------|-------------------------------------------------------------------------------------------------|-----------------|--------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------|
+| Elkin      | 33     | Líder de proyecto e Ingeniero de datos | Gestión del proyecto, automatización del modelo analítico, aseguramiento de la calidad del proceso | 25 horas        | Coordinación entre integrantes y cumplimiento de plazos ajustados         | Establecer reuniones semanales, seguimiento de tareas en un sistema de gestión de proyectos         |
+| Gabriela   | 33     | Ingeniera de software (diseño y resultados) | Diseño de la aplicación, creación de la interfaz de usuario y generación del video de presentación de resultados | 30 horas        | Implementar una interfaz intuitiva que facilite el uso a los tomadores de decisiones | Prototipado inicial, pruebas de usuario, feedback iterativo                                         |
+| David      | 33     | Ingeniero de software (desarrollo final)  | Desarrollo del backend de la aplicación, integración con el frontend, actualización del repositorio y la wiki de GitHub, presentación de resultados | 35 horas        | Manejar la integración entre backend y frontend, gestionar la documentación y pruebas finales | Uso de herramientas de control de versiones, pruebas locales exhaustivas, actualización frecuente del repositorio |
+
+
 
 
 
