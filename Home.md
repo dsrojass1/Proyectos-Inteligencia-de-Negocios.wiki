@@ -94,9 +94,18 @@ La estructura de la aplicación incluye los siguientes archivos clave:
 
 #### Sección 2. (40%) Desarrollo de la aplicación y justificación:
 
+Los usuarios principales de esta aplicación dentro de la organización serán los directores y tomadores de decisiones en el Fondo de Poblaciones de las Naciones Unidas (UNFPA) y las entidades públicas colaboradoras. Estos usuarios tienen el rol específico de planificar y ejecutar políticas públicas, especialmente en las áreas relacionadas con los Objetivos de Desarrollo Sostenible (ODS) 3 (Salud), 4 (Educación), y 5 (Igualdad de Género). Son responsables de evaluar las necesidades de la población, diseñar programas estratégicos, y tomar decisiones basadas en la información recolectada a través de mecanismos de participación ciudadana.
+
+La aplicación apoyará específicamente el proceso de análisis estratégico de la información textual recopilada de los ciudadanos, automatizando la clasificación de opiniones en categorías correspondientes a los ODS 3, 4 y 5. Este proceso, que tradicionalmente requeriría la intervención manual de expertos, ahora puede realizarse de manera automatizada, mejorando la rapidez con la que se identifican las áreas de preocupación o necesidad. Esto permitirá a los directores y tomadores de decisiones obtener una visión clara y en tiempo real de los problemas sociales más urgentes, priorizando así las acciones y asignación de recursos en función de los resultados.
+
+La integración de esta aplicación en los flujos de trabajo actuales será directa, pues actuará como un complemento a los mecanismos existentes de participación ciudadana, aportando análisis automatizados que se incorporarán a las evaluaciones estratégicas de políticas públicas. Los usuarios podrán utilizar la aplicación para procesar grandes volúmenes de datos textuales de forma rápida y precisa, lo que les permitirá optimizar la toma de decisiones basadas en evidencia.
+
+Los beneficios esperados incluyen una mayor eficiencia en el procesamiento de datos y mejor toma de decisiones. La automatización del análisis reducirá el tiempo y los recursos humanos necesarios para procesar las opiniones ciudadanas. Esto es crucial para los directores, quienes dependen de información oportuna y precisa para tomar decisiones estratégicas. La aplicación resuelve el desafío de analizar manualmente grandes volúmenes de datos, lo cual es lento, costoso y propenso a errores. Al implementar esta solución, los directores mejorarán significativamente su capacidad para reaccionar rápidamente ante las preocupaciones ciudadanas, optimizando el diseño de políticas y la distribución de recursos.
+
 #### Sección 3. (18%) Resultados:
 
 #### Sección 4. (10%) Trabajo en equipo:
+
 
 
 
