@@ -92,7 +92,7 @@ La estructura de la aplicación incluye los siguientes archivos clave:
      ```
    - Al realizar la petición, el modelo se reentrenará con los nuevos datos y los datos base de forma conjunta, y recibirás las métricas de evaluación (precisión, recall, y F1-score) en la respuesta.
 
-Si se desea conservar el modelo por defecto entrenado con los datos base de la Etapa 1, puedes hacer uso del endpoint ´POST /reset´.
+Si se desea conservar el modelo por defecto entrenado con los datos base de la Etapa 1, puedes hacer uso del endpoint `POST /reset`.
 
 #### Sección 2. (40%) Desarrollo de la aplicación y justificación:
 
