@@ -94,29 +94,28 @@ La estructura de la aplicación incluye los siguientes archivos clave:
 
 > Definiciones de reentrenamiento 
 
-1. Reentrenamiento únicamente con los nuevos datos provistos por el usuario
-En este enfoque, el modelo se reentrena únicamente utilizando los nuevos datos que el usuario proporciona como input, sin incorporar los datos históricos o base de la etapa 1. El modelo se ajusta por completo a las nuevas muestras, generando un modelo actualizado basado en información más reciente.
+1. **Reentrenamiento únicamente con los nuevos datos provistos por el usuario**
+**En este enfoque, el modelo se reentrena únicamente utilizando los nuevos datos que el usuario proporciona como input, sin incorporar los datos históricos o base de la etapa 1. El modelo se ajusta por completo a las nuevas muestras, generando un modelo actualizado basado en información más reciente.**
 
-Ventaja: Permite una adaptación rápida a cambios en el contexto o en los datos que el modelo debe procesar, lo cual es útil en situaciones donde los patrones subyacentes de los datos cambian con frecuencia.
+**Ventaja**: Permite una adaptación rápida a cambios en el contexto o en los datos que el modelo debe procesar, lo cual es útil en situaciones donde los patrones subyacentes de los datos cambian con frecuencia.
 
-Desventaja: El riesgo de sobreajuste o "overfitting" es alto, ya que el modelo puede adaptarse demasiado a los nuevos datos y perder generalización. También, al no incluir los datos históricos, el modelo podría desaprender patrones útiles que estaban presentes en el conjunto de datos anterior.
+**Desventaja**: El riesgo de sobreajuste o "overfitting" es alto, ya que el modelo puede adaptarse demasiado a los nuevos datos y perder generalización. También, al no incluir los datos históricos, el modelo podría desaprender patrones útiles que estaban presentes en el conjunto de datos anterior.
 
-2. Reentrenamiento con los nuevos datos y los datos base de la etapa 1 de forma conjunta (sin discriminar entre entrenamiento y validación)
-En este enfoque, el modelo se entrena nuevamente utilizando tanto los nuevos datos proporcionados por el usuario como los datos base de la etapa 1. Todos los datos se tratan de manera conjunta como un único conjunto de entrenamiento, sin separar explícitamente los nuevos datos para fines específicos de entrenamiento o validación.
+**2. Reentrenamiento con los nuevos datos y los datos base de la etapa 1 de forma conjunta (sin discriminar entre entrenamiento y validación)**
+**En este enfoque, el modelo se entrena nuevamente utilizando tanto los nuevos datos proporcionados por el usuario como los datos base de la etapa 1. Todos los datos se tratan de manera conjunta como un único conjunto de entrenamiento, sin separar explícitamente los nuevos datos para fines específicos de entrenamiento o validación.**
 
-Ventaja: Este método garantiza que el modelo tenga en cuenta tanto la nueva información como los patrones históricos, lo que puede resultar en un modelo más equilibrado y robusto. Además, es más sencillo y menos propenso a generar sobreajuste que el primer enfoque.
+**Ventaja**: Este método garantiza que el modelo tenga en cuenta tanto la nueva información como los patrones históricos, lo que puede resultar en un modelo más equilibrado y robusto. Además, es más sencillo y menos propenso a generar sobreajuste que el primer enfoque.
 
-Desventaja: Existe la posibilidad de que los datos más antiguos dominen los nuevos, diluyendo el impacto de los patrones recientes que podrían ser cruciales para mejorar la predicción en el contexto actual.
+**Desventaja**: Existe la posibilidad de que los datos más antiguos dominen los nuevos, diluyendo el impacto de los patrones recientes que podrían ser cruciales para mejorar la predicción en el contexto actual.
 
-3. Reentrenamiento con los nuevos datos y los datos base de la etapa 1 de forma conjunta, pero diferenciando el uso de los nuevos datos
-En este enfoque, el modelo se reentrena utilizando los datos históricos de la etapa 1 y los nuevos datos provistos por el usuario, pero el usuario puede especificar si los nuevos datos se deben utilizar como parte del conjunto de entrenamiento o como parte del conjunto de validación. Esto permite una mayor flexibilidad para analizar el impacto de los nuevos datos en el rendimiento del modelo.
+3. **Reentrenamiento con los nuevos datos y los datos base de la etapa 1 de forma conjunta, pero diferenciando el uso de los nuevos datos**
+**En este enfoque, el modelo se reentrena utilizando los datos históricos de la etapa 1 y los nuevos datos provistos por el usuario, pero el usuario puede especificar si los nuevos datos se deben utilizar como parte del conjunto de entrenamiento o como parte del conjunto de validación. Esto permite una mayor flexibilidad para analizar el impacto de los nuevos datos en el rendimiento del modelo.**
 
 Ventaja: Ofrece un mayor control sobre cómo se utilizan los nuevos datos en el proceso de entrenamiento, lo que permite experimentar con diferentes configuraciones para maximizar el rendimiento del modelo. Además, es útil para evaluar cómo los nuevos datos afectan la capacidad predictiva del modelo.
 
 Desventaja: Es un proceso más complejo y requiere que el usuario tenga un conocimiento más profundo del impacto que los nuevos datos pueden tener en el modelo. También puede ser difícil de implementar si no se tiene una clara distinción entre datos de entrenamiento y validación.
 
-> Definición adoptada en el proyecto
-En el proyecto se implementó la segunda definición de reentrenamiento, donde el modelo se reentrena utilizando tanto los nuevos datos proporcionados por el usuario como los datos base de la etapa 1 de forma conjunta, sin discriminar los nuevos datos para fines de entrenamiento o validación. Esta decisión se tomó porque, en el contexto del negocio, es crucial mantener el conocimiento histórico del modelo sobre patrones previos, ya que los ODS (Objetivos de Desarrollo Sostenible) son lineamientos que no cambian abruptamente en el tiempo, y es importante que el modelo tenga en cuenta tanto la información más reciente como la acumulada. Además, este enfoque equilibra la robustez y la simplicidad del proceso de reentrenamiento, lo que es ventajoso para los tomadores de decisiones que desean mantener un modelo actualizado sin complicaciones adicionales.
+> **Definición adoptada en el proyecto:** En el proyecto se implementó la segunda definición de reentrenamiento, donde el modelo se reentrena utilizando tanto los nuevos datos proporcionados por el usuario como los datos base de la etapa 1 de forma conjunta, sin discriminar los nuevos datos para fines de entrenamiento o validación. Esta decisión se tomó porque, en el contexto del negocio, es crucial mantener el conocimiento histórico del modelo sobre patrones previos, ya que los ODS (Objetivos de Desarrollo Sostenible) son lineamientos que no cambian abruptamente en el tiempo, y es importante que el modelo tenga en cuenta tanto la información más reciente como la acumulada. Además, este enfoque equilibra la robustez y la simplicidad del proceso de reentrenamiento, lo que es ventajoso para los tomadores de decisiones que desean mantener un modelo actualizado sin complicaciones adicionales.
 
 Si se desea conservar el modelo por defecto entrenado con los datos base de la Etapa 1, puedes hacer uso del endpoint `POST /reset`.
 
