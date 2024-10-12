@@ -130,35 +130,35 @@ Antes de ejecutar la aplicación, asegúrate de tener instalados los siguientes 
 
 Puedes verificar si ya los tienes instalados con los siguientes comandos:
 
-`
+```bash
 node -v
 
 npm -v
-`
+```
 #### 2. Instalación
 
 Instala las dependencias necesarias para ejecutar la aplicación:
 
-`
+```bash
 npm install
-`
+```
 
 Además, instala las siguientes librerías adicionales:
 
-`
+```bash
 npm install react-bootstrap bootstrap
 npm install react-router-dom --save
 npm install papaparse
 npm install axios
 npm install react-plotly.js plotly.js
 npm install react-chartjs-2 chart.js
-`
+```
 
 Una vez instaladas todas las dependencias, puedes ejecutar la aplicación en modo de desarrollo con el siguiente comando:
 
-`
+```bash
 npm start
-`
+```
 
 Esto abrirá automáticamente una ventana en tu navegador con la aplicación ejecutándose en `http://localhost:3000`.
 
