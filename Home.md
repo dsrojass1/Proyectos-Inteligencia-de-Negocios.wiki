@@ -132,6 +132,7 @@ Puedes verificar si ya los tienes instalados con los siguientes comandos:
 
 `
 node -v
+
 npm -v
 `
 #### 2. Instalación
