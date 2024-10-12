@@ -23,7 +23,7 @@ La estructura de la aplicación incluye los siguientes archivos clave:
 - **`ODScat_345.xlsx`**: archivo de datos utilizado para reentrenar el modelo mediante el endpoint `/retrain`.
 - **`test.txt`**: archivo JSON generado para realizar pruebas con el endpoint de reentrenamiento.
 
-### Cómo probar la aplicación:
+### Cómo probar la aplicación (Back-end):
 
 1. **Crear un entorno virtual en Python**:
    Para aislar las dependencias de la aplicación, es recomendable crear un entorno virtual en la consola. Para ello, sigue estos pasos:
@@ -118,6 +118,49 @@ Desventaja: Es un proceso más complejo y requiere que el usuario tenga un conoc
 > **Definición adoptada en el proyecto:** En el proyecto se implementó la segunda definición de reentrenamiento, donde el modelo se reentrena utilizando tanto los nuevos datos proporcionados por el usuario como los datos base de la etapa 1 de forma conjunta, sin discriminar los nuevos datos para fines de entrenamiento o validación. Esta decisión se tomó porque, en el contexto del negocio, es crucial mantener el conocimiento histórico del modelo sobre patrones previos, ya que los ODS (Objetivos de Desarrollo Sostenible) son lineamientos que no cambian abruptamente en el tiempo, y es importante que el modelo tenga en cuenta tanto la información más reciente como la acumulada. Además, este enfoque equilibra la robustez y la simplicidad del proceso de reentrenamiento, lo que es ventajoso para los tomadores de decisiones que desean mantener un modelo actualizado sin complicaciones adicionales.
 
 Si se desea conservar el modelo por defecto entrenado con los datos base de la Etapa 1, puedes hacer uso del endpoint `POST /reset`.
+
+### Cómo probar la aplicación (Front-end):
+
+## Requisitos previos
+
+Antes de ejecutar la aplicación, asegúrate de tener instalados los siguientes componentes:
+
+- Node.js (versión 14.x o superior)
+- npm (versión 6.x o superior)
+
+Puedes verificar si ya los tienes instalados con los siguientes comandos:
+
+`
+node -v
+npm -v
+`
+## Instalación
+
+Instala las dependencias necesarias para ejecutar la aplicación:
+
+`
+npm install
+`
+
+Además, instala las siguientes librerías adicionales:
+
+`
+npm install react-bootstrap bootstrap
+npm install react-router-dom --save
+npm install papaparse
+npm install axios
+npm install react-plotly.js plotly.js
+npm install react-chartjs-2 chart.js
+
+`
+
+Una vez instaladas todas las dependencias, puedes ejecutar la aplicación en modo de desarrollo con el siguiente comando:
+
+`
+npm start
+`
+
+Esto abrirá automáticamente una ventana en tu navegador con la aplicación ejecutándose en `http://localhost:3000`.
 
 #### Sección 2. (40%) Desarrollo de la aplicación y justificación:
 
