@@ -174,6 +174,8 @@ Los beneficios esperados incluyen una mayor eficiencia en el procesamiento de da
 
 #### Sección 3. (18%) Resultados:
 
+[Video] (https://www.canva.com/design/DAGTIyPIing/bStamNkIwYkf9qgeCTdE3g/watch?utm_content=DAGTIyPIing&utm_campaign=designshare&utm_medium=link&utm_source=editor)
+
 #### Sección 4. (10%) Trabajo en equipo:
 
 | Integrante | Puntos | Rol                                    | Tareas                                                                                          | Horas estimadas | Retos enfrentados                                                       | Formas de resolverlos                                                                                 |
