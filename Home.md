@@ -121,7 +121,7 @@ Si se desea conservar el modelo por defecto entrenado con los datos base de la E
 
 ### Cómo probar la aplicación (Front-end):
 
-## Requisitos previos
+#### 1. Requisitos previos
 
 Antes de ejecutar la aplicación, asegúrate de tener instalados los siguientes componentes:
 
@@ -134,7 +134,7 @@ Puedes verificar si ya los tienes instalados con los siguientes comandos:
 node -v
 npm -v
 `
-## Instalación
+#### 2. Instalación
 
 Instala las dependencias necesarias para ejecutar la aplicación:
 
@@ -151,7 +151,6 @@ npm install papaparse
 npm install axios
 npm install react-plotly.js plotly.js
 npm install react-chartjs-2 chart.js
-
 `
 
 Una vez instaladas todas las dependencias, puedes ejecutar la aplicación en modo de desarrollo con el siguiente comando:
